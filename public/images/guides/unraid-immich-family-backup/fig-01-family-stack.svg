@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Immich family photo stack on Unraid</title>
+  <desc id="desc">iPhones upload over LAN to Immich on Unraid; Postgres stores metadata; library lives on array shares.</desc>
+  <rect width="1200" height="520" fill="#0f1419"/>
+  <text x="600" y="44" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="22" font-weight="600" text-anchor="middle">Family photos on Unraid  Immich stack</text>
+  <rect x="80" y="90" width="200" height="120" rx="8" fill="#21262d" stroke="#58a6ff"/>
+  <text x="180" y="125" fill="#58a6ff" font-size="14" font-weight="600" text-anchor="middle" font-family="system-ui">iPhone</text>
+  <text x="180" y="150" fill="#c9d1d9" font-size="11" text-anchor="middle" font-family="system-ui">Immich iOS app</text>
+  <text x="180" y="175" fill="#8b949e" font-size="10" text-anchor="middle" font-family="system-ui">background upload</text>
+  <rect x="320" y="90" width="200" height="120" rx="8" fill="#21262d" stroke="#58a6ff"/>
+  <text x="420" y="125" fill="#58a6ff" font-size="14" font-weight="600" text-anchor="middle" font-family="system-ui">iPhone</text>
+  <text x="420" y="150" fill="#c9d1d9" font-size="11" text-anchor="middle" font-family="system-ui">separate account</text>
+  <rect x="560" y="90" width="200" height="120" rx="8" fill="#21262d" stroke="#58a6ff"/>
+  <text x="660" y="125" fill="#58a6ff" font-size="14" font-weight="600" text-anchor="middle" font-family="system-ui">iPhone</text>
+  <text x="660" y="150" fill="#c9d1d9" font-size="11" text-anchor="middle" font-family="system-ui">partner / kids</text>
+  <path d="M280 150 L380 150" stroke="#3fb950" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M520 150 L620 150" stroke="#3fb950" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <rect x="420" y="250" width="360" height="200" rx="10" fill="#1f6feb" stroke="#58a6ff"/>
+  <text x="600" y="288" fill="#fff" font-size="18" font-weight="600" text-anchor="middle" font-family="system-ui">Unraid tower</text>
+  <rect x="450" y="310" width="140" height="56" rx="6" fill="#21262d" stroke="#6e7681"/>
+  <text x="520" y="342" fill="#e6edf3" font-size="12" text-anchor="middle" font-family="system-ui">Immich</text>
+  <rect x="610" y="310" width="140" height="56" rx="6" fill="#21262d" stroke="#6e7681"/>
+  <text x="680" y="342" fill="#e6edf3" font-size="12" text-anchor="middle" font-family="system-ui">PostgreSQL_Immich</text>
+  <text x="600" y="418" fill="#aff5b4" font-size="12" text-anchor="middle" font-family="system-ui">/mnt/user/photos/immich  originals + thumbs</text>
+  <path d="M600 210 L600 250" stroke="#58a6ff" stroke-width="2" fill="none" marker-end="url(#arr2)"/>
+  <rect x="860" y="280" width="280" height="120" rx="8" fill="#161b22" stroke="#f85149"/>
+  <text x="1000" y="318" fill="#f0f6fc" font-size="13" text-anchor="middle" font-family="system-ui">Offsite Restic repo</text>
+  <text x="1000" y="345" fill="#8b949e" font-size="11" text-anchor="middle" font-family="system-ui">Backrest on CA  B2 or NAS</text>
+  <path d="M780 360 L860 340" stroke="#f85149" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#3fb950"/></marker>
+    <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#58a6ff"/></marker>
+  </defs>
+</svg>
