@@ -15,7 +15,9 @@ category: guides
 
 ## Verdict
 
-You can run a reliable, automated media center on Unraid 6.12+ by chaining **Prowlarr → Sonarr/Radarr → qBittorrent (inside Gluetun)** and pointing **Plex** at finished library folders. Torrent traffic stays on the VPN; your LAN apps talk to qBittorrent only through the Gluetun container. Expect an afternoon for first-time CA installs and path tuning; after that, adding *Dune* in Radarr on a Friday night should end with the file in Plex after download and import.
+You can run a reliable, automated media center on Unraid 6.12+ by installing everything from **Community Applications (CA)**—no compose file required. Chain **Prowlarr → Sonarr/Radarr → qBittorrent (inside Gluetun)** and point **Plex** at finished library folders. Torrent traffic stays on the VPN; your LAN apps talk to qBittorrent only through the Gluetun container. Expect an afternoon for first-time template installs and path tuning; after that, adding *Dune* in Radarr on a Friday night should end with the file in Plex after download and import.
+
+*Updated 2026-12-07: install steps rewritten to use CA templates as the primary path.*
 
 This guide uses **PUID `99` / PGID `100`** (Unraid `nobody:users`) everywhere so container writes match share permissions. Adjust if your array uses a dedicated media user—just keep one pair across every container.
 
@@ -32,9 +34,24 @@ Use indexers and content you are entitled to access. Public indexer names below 
    - `media` — finished libraries (or separate `movies` / `tv` shares mapped below)
 3. A VPN subscription that supports **WireGuard** or **OpenVPN** (Mullvad, Proton VPN, PIA, and others work with Gluetun—check [Gluetun’s provider list](https://github.com/qdm12/gluetun-wiki/tree/main/setup/providers)).
 4. Plex account (free tier is enough to claim the server).
-5. Docker custom network recommended: **`mediastack`** (bridge). Create it once under **Settings → Docker → Enable custom networks**, or add `mediastack` as an extra network on each container in the templates.
+5. In **Settings → Docker**, keep Docker enabled. Default **bridge** networking is fine for Prowlarr, Sonarr, Radarr, and Plex; only qBittorrent uses **Container: gluetun**.
 
 Know your LAN CIDR (example: `192.168.1.0/24`). You will need it for Gluetun’s firewall exceptions.
+
+## CA template map
+
+Install these from **Apps** (Community Applications). Search string is what you type in the CA search box; pick the maintainer’s official template when several appear.
+
+| App | CA search | Recommended template |
+| --- | --- | --- |
+| Gluetun | `Gluetun` | **Gluetun** by *qmcgaw* (or **binhex-gluetun** if that is what your CA feed lists) |
+| qBittorrent | `qbittorrent` | **qbittorrent** by *linuxserver* |
+| Prowlarr | `prowlarr` | **prowlarr** by *linuxserver* |
+| Sonarr | `sonarr` | **sonarr** by *linuxserver* |
+| Radarr | `radarr` | **radarr** by *linuxserver* |
+| Plex | `plex` | **plex** by *linuxserver* (Plex Pass features need a **Binhex-Plexpass** or Plex’s own image—optional, **[NEEDS VERIFICATION]**) |
+
+**Install order:** Gluetun → qBittorrent (joined to Gluetun) → Prowlarr → Sonarr → Radarr → Plex. Gluetun must exist before qBittorrent starts.
 
 ## Architecture
 
@@ -75,149 +92,85 @@ Inside qBittorrent (container paths):
 
 Map those to the host `downloads` paths. Sonarr/Radarr mount the same `downloads/complete` at an identical container path (e.g. `/downloads/complete`) so **remote path mapping** is often unnecessary when paths match.
 
-## Reference: Docker Compose (v2)
+### Unraid fields you will see in every CA template
 
-Unraid installs usually come from CA templates. This compose file matches the same wiring for a standalone Docker host or for documentation. On Unraid, reproduce each service via **Apps → Add Container** with the same image, env, ports, and volumes.
+| CA field | What to set |
+| --- | --- |
+| **Name** | Short container name—use `gluetun`, `qbittorrent`, `prowlarr`, `sonarr`, `radarr`, `plex` so URLs and download-client hosts stay predictable. |
+| **Repository** | Filled by the template (do not change unless you know why). |
+| **Network Type** | `bridge` (default) for *arr and Prowlarr; **Container Network: gluetun** for qBittorrent; **`host`** for Plex (linuxserver default). |
+| **Port mappings** | Add Web UI ports on **Gluetun** (8080) and each *arr app—not on qBittorrent. |
+| **Path mappings** | Host share → container path (tables below per app). |
+| **PUID / PGID** | `99` / `100` on linuxserver templates. |
+| **TZ** | Your zone, e.g. `America/New_York`. |
+| **Extra Parameters** | Usually blank; Gluetun templates normally include `NET_ADMIN` and `/dev/net/tun`—add only if a template omits them. |
 
-```yaml
-services:
-  gluetun:
-    image: qmcgaw/gluetun:latest
-    container_name: gluetun
-    cap_add:
-      - NET_ADMIN
-    devices:
-      - /dev/net/tun:/dev/net/tun
-    ports:
-      - "8080:8080/tcp"   # qBittorrent Web UI (forwarded through Gluetun)
-    environment:
-      - VPN_SERVICE_PROVIDER=mullvad
-      - VPN_TYPE=wireguard
-      - WIREGUARD_PRIVATE_KEY=<YOUR_WIREGUARD_PRIVATE_KEY>
-      - SERVER_COUNTRIES=USA
-      - FIREWALL_OUTBOUND_SUBNETS=192.168.1.0/24
-      - TZ=America/New_York
-    volumes:
-      - /mnt/user/appdata/gluetun:/gluetun
-    restart: unless-stopped
+## Step 1 — Gluetun (CA)
 
-  qbittorrent:
-    image: lscr.io/linuxserver/qbittorrent:latest
-    container_name: qbittorrent
-    network_mode: "service:gluetun"
-    depends_on:
-      - gluetun
-    environment:
-      - PUID=99
-      - PGID=100
-      - TZ=America/New_York
-      - WEBUI_PORT=8080
-    volumes:
-      - /mnt/user/appdata/qbittorrent:/config
-      - /mnt/user/downloads:/downloads
-    restart: unless-stopped
+![Community Applications: search Gluetun, linuxserver qbittorrent, prowlarr, sonarr, radarr, and plex](/images/guides/unraid-media-center/fig-02-unraid-apps.svg)
 
-  prowlarr:
-    image: lscr.io/linuxserver/prowlarr:latest
-    container_name: prowlarr
-    ports:
-      - "9696:9696"
-    environment:
-      - PUID=99
-      - PGID=100
-      - TZ=America/New_York
-    volumes:
-      - /mnt/user/appdata/prowlarr:/config
-    restart: unless-stopped
+1. Go to **Apps**, search **`Gluetun`**, click **Install** on **Gluetun** by **qmcgaw** (**binhex-gluetun** is an acceptable substitute).
+2. On the **Add Container** screen:
 
-  sonarr:
-    image: lscr.io/linuxserver/sonarr:latest
-    container_name: sonarr
-    ports:
-      - "8989:8989"
-    environment:
-      - PUID=99
-      - PGID=100
-      - TZ=America/New_York
-    volumes:
-      - /mnt/user/appdata/sonarr:/config
-      - /mnt/user/media/tv:/tv
-      - /mnt/user/downloads:/downloads
-    restart: unless-stopped
+| CA field | Value |
+| --- | --- |
+| **Name** | `gluetun` |
+| **Network Type** | `bridge` |
+| **Port** | Container `8080` TCP → Host `8080` (qBittorrent Web UI uses this) |
+| **Path** | `/mnt/user/appdata/gluetun` → `/gluetun` |
 
-  radarr:
-    image: lscr.io/linuxserver/radarr:latest
-    container_name: radarr
-    ports:
-      - "7878:7878"
-    environment:
-      - PUID=99
-      - PGID=100
-      - TZ=America/New_York
-    volumes:
-      - /mnt/user/appdata/radarr:/config
-      - /mnt/user/media/movies:/movies
-      - /mnt/user/downloads:/downloads
-    restart: unless-stopped
-
-  plex:
-    image: lscr.io/linuxserver/plex:latest
-    container_name: plex
-    network_mode: host
-    environment:
-      - PUID=99
-      - PGID=100
-      - TZ=America/New_York
-      - VERSION=docker
-      - PLEX_CLAIM=<YOUR_PLEX_CLAIM_TOKEN>
-    volumes:
-      - /mnt/user/appdata/plex:/config
-      - /mnt/user/media/tv:/tv
-      - /mnt/user/media/movies:/movies
-    restart: unless-stopped
-```
-
-On Unraid, set qBittorrent’s template **Network Type** to **Container: gluetun** instead of `network_mode: service:gluetun`. Plex on Unraid is often **host** network for discovery and hardware transcoding.
-
-## Step 1 — Install Gluetun and qBittorrent (VPN)
-
-![Community Applications search for Gluetun and related containers](/images/guides/unraid-media-center/fig-02-unraid-apps.svg)
-
-1. Open **Apps** in the Unraid web UI, search **Gluetun**, and install **binhex** or official **qmcgaw/gluetun** template.
-2. Configure VPN variables for your provider. Example (WireGuard / Mullvad):
+3. Add VPN **Variable** rows from your provider. Example (WireGuard / Mullvad):
 
 ![Gluetun environment variables for VPN provider, LAN subnet, and Web UI port](/images/guides/unraid-media-center/fig-03-gluetun-env.svg)
 
 | Variable | Example | Notes |
 | --- | --- | --- |
-| `VPN_SERVICE_PROVIDER` | `mullvad` | Must match Gluetun wiki name. |
+| `VPN_SERVICE_PROVIDER` | `mullvad` | Must match [Gluetun provider names](https://github.com/qdm12/gluetun-wiki/tree/main/setup/providers). |
 | `VPN_TYPE` | `wireguard` | Or `openvpn` per provider. |
 | `WIREGUARD_PRIVATE_KEY` | `<YOUR_WIREGUARD_PRIVATE_KEY>` | From VPN dashboard. |
 | `SERVER_COUNTRIES` | `USA` | Optional filter. |
 | `FIREWALL_OUTBOUND_SUBNETS` | `192.168.1.0/24` | Your LAN—allows Sonarr/Radarr/your PC to reach port 8080. |
+| `TZ` | `America/New_York` | Time zone. |
 
-3. Add port **8080 → 8080** on the Gluetun container (Web UI entry point).
-4. Install **linuxserver/qbittorrent** (or **binhex-qbittorrentvpn** only if you prefer an all-in-one image; this guide uses Gluetun + ls.io qBittorrent).
-5. Set qBittorrent **Network Type** to **gluetun** (container network). Do not publish separate host ports on qBittorrent—the UI is reached via Gluetun’s 8080.
-6. Map volumes on qBittorrent:
+4. Click **Apply**. Start **gluetun** on the **Docker** tab; watch **Logs** until the tunnel is healthy.
 
-| Host | Container |
+## Step 2 — qBittorrent (CA, network through Gluetun)
+
+1. **Apps** → search **`qbittorrent`** → install **qbittorrent** by **linuxserver**.
+2. Before **Apply**:
+
+| CA field | Value |
 | --- | --- |
-| `/mnt/user/appdata/qbittorrent` | `/config` |
-| `/mnt/user/downloads` | `/downloads` |
+| **Name** | `qbittorrent` |
+| **Network Type** | **Container Network** → **`gluetun`** |
+| **Port** | None on qBittorrent—use Gluetun’s 8080 mapping only. |
+| **PUID / PGID** | `99` / `100` |
+| **WEBUI_PORT** | `8080` |
+| **Path** | `/mnt/user/appdata/qbittorrent` → `/config` |
+| **Path** | `/mnt/user/downloads` → `/downloads` |
 
-7. Start Gluetun first, then qBittorrent. Open `http://<unraid-ip>:8080`.
+3. Start **qbittorrent** after **gluetun** is healthy. Browse to `http://<unraid-ip>:8080`.
 
 ![qBittorrent Web UI reachable on port 8080 through the VPN container](/images/guides/unraid-media-center/fig-04-qbittorrent-webui.svg)
 
-8. In qBittorrent **Settings → Downloads**, set default save path `/downloads/complete` and incomplete folder `/downloads/incomplete`.
-9. Confirm VPN: check Gluetun logs for `healthy` or compare your public IP from a machine on LAN vs. what Gluetun reports— they should differ when the tunnel is up.
+4. Set the Web UI password if the template printed a one-time password in **Logs**.
+5. **Settings → Downloads**: save path `/downloads/complete`, incomplete `/downloads/incomplete`.
+6. Confirm VPN: Gluetun stays healthy; torrent traffic should not use your ISP WAN IP.
 
-**Alternative:** `binhex-qbittorrentvpn` bundles VPN + client in one template. The same path and permission rules apply; only one container name is used for the download client host in Sonarr/Radarr.
+**One-container alternative:** **binhex-qbittorrentvpn** in CA bundles VPN + client—use that container’s name as the download-client host in Sonarr/Radarr if you skip Gluetun.
 
-## Step 2 — Prowlarr
+## Step 3 — Prowlarr (CA)
 
-1. Install **linuxserver/prowlarr** from CA. Port **9696**. Map `/mnt/user/appdata/prowlarr` → `/config`.
+1. **Apps** → search **`prowlarr`** → **prowlarr** by **linuxserver**.
+
+| CA field | Value |
+| --- | --- |
+| **Name** | `prowlarr` |
+| **Network Type** | `bridge` |
+| **Port** | `9696` → `9696` |
+| **PUID / PGID** | `99` / `100` |
+| **Path** | `/mnt/user/appdata/prowlarr` → `/config` |
+
 2. Open `http://<unraid-ip>:9696`, create credentials.
 3. **Indexers → Add indexer** — start with one public example (e.g. a generic public torrent indexer supported by Prowlarr). For private trackers, use credentials you already have.
 4. Some sites need **FlareSolverr**; if an indexer test fails with Cloudflare errors, add FlareSolverr from CA and point Prowlarr at it—only when needed.
@@ -227,12 +180,23 @@ On Unraid, set qBittorrent’s template **Network Type** to **Container: gluetun
 
 6. Enable **Sync App Indexers** (Full sync) so Sonarr and Radarr receive indexer definitions from Prowlarr.
 
-## Step 3 — Sonarr and Radarr
+## Step 4 — Sonarr and Radarr (CA)
 
 ### Sonarr (TV)
 
-1. Install from CA; port **8989**. Volumes: `appdata/sonarr` → `/config`, `media/tv` → `/tv`, `downloads` → `/downloads`.
-2. **Settings → Media Management → Root Folders** — add `/tv` (container path).
+1. **Apps** → search **`sonarr`** → **sonarr** by **linuxserver**.
+
+| CA field | Value |
+| --- | --- |
+| **Name** | `sonarr` |
+| **Network Type** | `bridge` |
+| **Port** | `8989` → `8989` |
+| **PUID / PGID** | `99` / `100` |
+| **Path** | `/mnt/user/appdata/sonarr` → `/config` |
+| **Path** | `/mnt/user/media/tv` → `/tv` |
+| **Path** | `/mnt/user/downloads` → `/downloads` |
+
+2. Open `http://<unraid-ip>:8989`. **Settings → Media Management → Root Folders** — add `/tv` (container path).
 
 ![Sonarr download client aimed at host gluetun on port 8080](/images/guides/unraid-media-center/fig-06-sonarr-download-client.svg)
 
@@ -246,8 +210,19 @@ On Unraid, set qBittorrent’s template **Network Type** to **Container: gluetun
 
 ### Radarr (movies)
 
-1. Install from CA; port **7878**. Map `media/movies` → `/movies` and same `downloads` mount.
-2. Root folder `/movies`:
+1. **Apps** → search **`radarr`** → **radarr** by **linuxserver**.
+
+| CA field | Value |
+| --- | --- |
+| **Name** | `radarr` |
+| **Network Type** | `bridge` |
+| **Port** | `7878` → `7878` |
+| **PUID / PGID** | `99` / `100` |
+| **Path** | `/mnt/user/appdata/radarr` → `/config` |
+| **Path** | `/mnt/user/media/movies` → `/movies` |
+| **Path** | `/mnt/user/downloads` → `/downloads` |
+
+2. Open `http://<unraid-ip>:7878`. **Settings → Media Management → Root Folders** — add `/movies`:
 
 ![Radarr and Sonarr root folder paths mapped to Unraid media shares](/images/guides/unraid-media-center/fig-07-radarr-root-folder.svg)
 
@@ -258,16 +233,28 @@ On Unraid, set qBittorrent’s template **Network Type** to **Container: gluetun
 
 If Sonarr/Radarr complain they cannot find completed downloads, add **Settings → Download Clients → Remote Path Mappings** only when container paths differ—for example, qBittorrent sees `/downloads/complete` but Sonarr sees a different mount. Matching mounts as in this guide usually avoids extra mappings.
 
-## Step 4 — Plex
+## Step 5 — Plex (CA)
 
-1. Install **linuxserver/plex** (often **host** network). Set `PLEX_CLAIM` from [plex.tv/claim](https://www.plex.tv/claim/) (token expires quickly—claim soon after start).
-2. Map `media/tv` and `media/movies` read-only if you prefer; read-write is fine with Plex.
-3. **Libraries → Add → Movies** → folder `/movies` (container). **TV Shows** → `/tv`.
+1. **Apps** → search **`plex`** → **plex** by **linuxserver** (not Plex Pass–specific unless you install **Binhex-Plexpass** on purpose).
+
+| CA field | Value |
+| --- | --- |
+| **Name** | `plex` |
+| **Network Type** | `host` (linuxserver default—best for DLNA discovery and iGPU passthrough) |
+| **PUID / PGID** | `99` / `100` |
+| **VERSION** | `docker` |
+| **PLEX_CLAIM** | Token from [plex.tv/claim](https://www.plex.tv/claim/) (expires quickly—paste before first start) |
+| **Path** | `/mnt/user/appdata/plex` → `/config` |
+| **Path** | `/mnt/user/media/tv` → `/tv` |
+| **Path** | `/mnt/user/media/movies` → `/movies` |
+
+2. For Intel **hardware transcoding**, edit the template and add a path **`/dev/dri`** → **`/dev/dri`** (Device or path mapping, depending on CA version). AMD/NVIDIA differ—**[NEEDS VERIFICATION]** for your hardware.
+3. In Plex **Libraries → Add → Movies** → `/movies`. **TV Shows** → `/tv`.
 
 ![Plex library folders for movies and TV on Unraid media shares](/images/guides/unraid-media-center/fig-08-plex-library.svg)
 
 4. **Settings → Server → Library** — disable “empty trash” auto-delete during testing.
-5. **Hardware transcoding:** If your Unraid box has an Intel CPU with iGPU, enable **Settings → Transcoder → Use hardware acceleration** and pass `/dev/dri` into the container in the Plex template. AMD and NVIDIA need different device nodes—**[NEEDS VERIFICATION]** for your exact CPU/GPU.
+5. In Plex **Settings → Transcoder**, enable **Use hardware acceleration** when `/dev/dri` is mapped (Intel iGPU). AMD/NVIDIA device nodes differ—**[NEEDS VERIFICATION]** for your hardware.
 
 ## Smoke test
 
@@ -293,3 +280,63 @@ That is the Friday-night flow: Radarr grab → VPN torrent → import → Plex s
 A single Unraid stack where indexers flow through Prowlarr, TV and movies automate through Sonarr and Radarr, torrents stay inside Gluetun-backed qBittorrent, and Plex serves the finished libraries—without pointing Plex at your download folder.
 
 Kira can replace placeholder figures with live Unraid screenshots when available; diagram and paths remain valid.
+
+## Appendix — Optional: same stack on plain Docker
+
+Unraid users should follow the CA steps above. If you run Docker Compose on another Linux host, the same images and wiring apply; provider variables are documented in the [Gluetun wiki](https://github.com/qdm12/gluetun-wiki/tree/main/setup).
+
+```yaml
+services:
+  gluetun:
+    image: qmcgaw/gluetun:latest
+    container_name: gluetun
+    cap_add: [NET_ADMIN]
+    devices: [/dev/net/tun:/dev/net/tun]
+    ports: ["8080:8080/tcp"]
+    environment:
+      - VPN_SERVICE_PROVIDER=mullvad
+      - VPN_TYPE=wireguard
+      - WIREGUARD_PRIVATE_KEY=<YOUR_WIREGUARD_PRIVATE_KEY>
+      - SERVER_COUNTRIES=USA
+      - FIREWALL_OUTBOUND_SUBNETS=192.168.1.0/24
+      - TZ=America/New_York
+    volumes: [/mnt/user/appdata/gluetun:/gluetun]
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:latest
+    network_mode: "service:gluetun"
+    environment: [PUID=99, PGID=100, TZ=America/New_York, WEBUI_PORT=8080]
+    volumes:
+      - /mnt/user/appdata/qbittorrent:/config
+      - /mnt/user/downloads:/downloads
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr:latest
+    ports: ["9696:9696"]
+    environment: [PUID=99, PGID=100, TZ=America/New_York]
+    volumes: [/mnt/user/appdata/prowlarr:/config]
+  sonarr:
+    image: lscr.io/linuxserver/sonarr:latest
+    ports: ["8989:8989"]
+    environment: [PUID=99, PGID=100, TZ=America/New_York]
+    volumes:
+      - /mnt/user/appdata/sonarr:/config
+      - /mnt/user/media/tv:/tv
+      - /mnt/user/downloads:/downloads
+  radarr:
+    image: lscr.io/linuxserver/radarr:latest
+    ports: ["7878:7878"]
+    environment: [PUID=99, PGID=100, TZ=America/New_York]
+    volumes:
+      - /mnt/user/appdata/radarr:/config
+      - /mnt/user/media/movies:/movies
+      - /mnt/user/downloads:/downloads
+  plex:
+    image: lscr.io/linuxserver/plex:latest
+    network_mode: host
+    environment: [PUID=99, PGID=100, TZ=America/New_York, VERSION=docker, PLEX_CLAIM=<YOUR_PLEX_CLAIM_TOKEN>]
+    volumes:
+      - /mnt/user/appdata/plex:/config
+      - /mnt/user/media/tv:/tv
+      - /mnt/user/media/movies:/movies
+```
+
+On compose, `network_mode: service:gluetun` matches Unraid’s **Container Network: gluetun** for qBittorrent.
