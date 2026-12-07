@@ -17,15 +17,30 @@ const year = new Date().getFullYear();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
     <div class="page-wrap">
       <header class="site-header">
         <div class="site-header__inner">
-          <h1 class="site-title">
-            <a href="/">Homelab Fix</a>
-          </h1>
-          <p class="site-tagline">HomeLab Publication Team — practical self-hosting guides</p>
+          <a href="/" class="site-brand" aria-label="Homelab Fix — home">
+            <img
+              class="site-brand__logo"
+              src="/logo/homelab-fix.svg"
+              width="40"
+              height="40"
+              alt=""
+              decoding="async"
+            />
+            <span class="site-brand__text">
+              <span class="site-brand__title">Homelab Fix</span>
+              <span class="site-brand__team">HomeLab Publication Team</span>
+              <span class="site-brand__tagline">Practical self-hosting guides</span>
+            </span>
+          </a>
+          <nav class="site-header__nav" aria-label="Primary">
+            <a href="/">Guides</a>
+          </nav>
         </div>
       </header>
       <main class="site-main">
