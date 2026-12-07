@@ -1,5 +1,8 @@
 node_modules/
 dist/
+.vite-cache/
+dist-build/
+dist-build2/
 .astro/
 .DS_Store
 agents/

@@ -1,5 +1,8 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://homelab.dipolar.cc",
+  site: "https://dipolar.cc",
+  vite: {
+    cacheDir: ".vite-cache",
+  },
 });

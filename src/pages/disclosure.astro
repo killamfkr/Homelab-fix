@@ -1,0 +1,68 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Affiliate & referral disclosure"
+  description="How Homelab Fix uses affiliate links, referrals, and partner callouts on homelab guides."
+>
+  <a class="back-link" href="/">← All guides</a>
+  <article class="article prose">
+    <header class="article-header">
+      <h1>Affiliate &amp; referral disclosure</h1>
+      <p class="article-meta">Last updated December 7, 2026</p>
+    </header>
+
+    <p>
+      Display ads, if enabled on this site, are covered in our
+      <a href="/privacy/">privacy policy</a> (separate from partner referrals below). Homelab Fix is
+      published by the HomeLab Publication Team. Some guides recommend paid
+      services (for example Usenet or debrid providers) that are required for the stack to work.
+      When we link to those services, we may use referral or affiliate URLs that compensate us if you
+      sign up.
+    </p>
+
+    <h2>What we disclose</h2>
+    <ul>
+      <li>
+        In-guide <strong>partner callouts</strong> mark recommended providers with a short explanation
+        and a disclosure line.
+      </li>
+      <li>
+        Outbound partner links use <code>rel="sponsored"</code> and open in a new tab when they leave
+        this site.
+      </li>
+      <li>
+        We do not accept payment to change technical steps; callouts appear only where a provider is a
+        practical prerequisite for the guide.
+      </li>
+    </ul>
+
+    <h2>Referral programs vs cash affiliate</h2>
+    <p>
+      Some partners pay cash commissions; others use <strong>referral bonuses</strong>. For example,
+      <strong>TorBox</strong> referral links can add <strong>bonus subscription days</strong> when
+      someone you refer meets TorBox’s current rules (often on a first paid plan—not always on a free
+      trial alone). Check each provider’s official referral terms for the latest details.
+    </p>
+
+    <h2>How links work</h2>
+    <p>
+      Partner buttons may route through <code>/go/&lt;partner&gt;/</code> on this domain before
+      redirecting to the provider. That hop helps us swap tracking URLs without editing every
+      article. We do not collect personal information in that redirect.
+    </p>
+
+    <h2>Your choice</h2>
+    <p>
+      You can always sign up directly with a provider without using our links. Guides aim to be
+      useful either way. If a program changes or we remove a callout, we update the published page.
+    </p>
+
+    <h2>Questions</h2>
+    <p>
+      Contact the site operator through the channels you already use for Homelab Fix feedback.
+      This page will be updated when new partner programs are added.
+    </p>
+  </article>
+</BaseLayout>
