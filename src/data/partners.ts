@@ -10,7 +10,11 @@ export interface Partner {
   ctaLabel: string;
 }
 
-function partnerUrl(...keys: string[]): string {
+/** Curt's TorBox referral (public); override via PUBLIC_TORBOX_REFERRAL_URL at build if it changes. */
+const DEFAULT_TORBOX_REFERRAL_URL =
+  "https://torbox.app/subscription?referral=b5669185-0770-49af-8364-ebc118b7a90e";
+
+function partnerUrl(keys: string[], fallback = "#"): string {
   const env = import.meta.env;
   for (const key of keys) {
     const value = env[key];
@@ -18,7 +22,7 @@ function partnerUrl(...keys: string[]): string {
       return value.trim();
     }
   }
-  return "#";
+  return fallback;
 }
 
 /** Registry of homelab partners; override outbound URLs via env at build time. */
@@ -27,7 +31,7 @@ export const partners: Record<string, Partner> = {
     id: "eweka",
     label: "Eweka",
     title: "Recommended Usenet provider",
-    url: partnerUrl("PUBLIC_EWEKA_PARTNER_URL", "EWEKA_PARTNER_URL"),
+    url: partnerUrl(["PUBLIC_EWEKA_PARTNER_URL", "EWEKA_PARTNER_URL"]),
     network: "pending",
     defaultWhy:
       "NZBDAV and similar usenet clients need an NNTP account. Eweka is a common pick for completion rates and retention on self-hosted stacks.",
@@ -37,7 +41,10 @@ export const partners: Record<string, Partner> = {
     id: "torbox",
     label: "TorBox",
     title: "Recommended debrid provider",
-    url: partnerUrl("PUBLIC_TORBOX_REFERRAL_URL", "TORBOX_REFERRAL_URL"),
+    url: partnerUrl(
+      ["PUBLIC_TORBOX_REFERRAL_URL", "TORBOX_REFERRAL_URL"],
+      DEFAULT_TORBOX_REFERRAL_URL,
+    ),
     network: "referral",
     defaultWhy:
       "Decypharr and other *arr bridges need a debrid account during onboarding. TorBox referral links can extend your subscription bonus days.",
