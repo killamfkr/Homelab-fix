@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+  <title id="title">DNS-01 ACME with Cloudflare</title>
+  <desc id="desc">Caddy requests a certificate; Let's Encrypt validates a TXT record created via Cloudflare API.</desc>
+  <rect width="1200" height="380" fill="#0f1419"/>
+  <text x="600" y="40" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="20" font-weight="600" text-anchor="middle">TLS via DNS-01 (no inbound HTTP for ACME)</text>
+  <rect x="60" y="90" width="160" height="70" rx="8" fill="#238636" stroke="#3fb950"/>
+  <text x="140" y="122" fill="#fff" font-size="14" text-anchor="middle" font-family="system-ui">Caddy</text>
+  <text x="140" y="142" fill="#dafbe1" font-size="10" text-anchor="middle" font-family="system-ui">caddy-dns plugin</text>
+  <rect x="280" y="80" width="180" height="90" rx="8" fill="#8957e5" stroke="#a371f7"/>
+  <text x="370" y="118" fill="#fff" font-size="13" text-anchor="middle" font-family="system-ui">Let's Encrypt</text>
+  <text x="370" y="138" fill="#e6d4ff" font-size="10" text-anchor="middle" font-family="system-ui">ACME CA</text>
+  <text x="370" y="155" fill="#e6d4ff" font-size="10" text-anchor="middle" font-family="system-ui">TXT challenge</text>
+  <rect x="520" y="90" width="200" height="70" rx="8" fill="#f78166" stroke="#ffa28b"/>
+  <text x="620" y="128" fill="#fff" font-size="14" text-anchor="middle" font-family="system-ui">Cloudflare API</text>
+  <rect x="780" y="90" width="360" height="70" rx="8" fill="#1c2128" stroke="#6e7681"/>
+  <text x="960" y="120" fill="#e6edf3" font-size="12" text-anchor="middle" font-family="ui-monospace,monospace">_acme-challenge.ha.example.com</text>
+  <text x="960" y="142" fill="#8b949e" font-size="11" text-anchor="middle" font-family="system-ui">TXT record auto-created, then removed</text>
+  <path d="M220 125 L280 125" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M460 125 L520 125" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M720 125 L780 125" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+  <text x="235" y="115" fill="#8b949e" font-size="9" font-family="system-ui">1 order</text>
+  <text x="475" y="115" fill="#8b949e" font-size="9" font-family="system-ui">2 validate</text>
+  <text x="735" y="115" fill="#8b949e" font-size="9" font-family="system-ui">3 DNS TXT</text>
+  <rect x="60" y="220" width="1080" height="130" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="80" y="252" fill="#58a6ff" font-size="13" font-family="system-ui">Cloudflare API token (scoped)</text>
+  <text x="80" y="278" fill="#c9d1d9" font-size="12" font-family="system-ui">Permissions: Zone ’ DNS ’ Edit; Zone Resources: include your homelab zone only.</text>
+  <text x="80" y="302" fill="#c9d1d9" font-size="12" font-family="system-ui">Store as CLOUDFLARE_API_TOKEN in a .env file  never commit it. Caddy reads it via {env.CLOUDFLARE_API_TOKEN}.</text>
+  <text x="80" y="330" fill="#8b949e" font-size="11" font-family="system-ui">Works behind CGNAT for cert renewal; users still need a path to reach :443 (port forward, tunnel, or VPS relay).</text>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#8b949e"/></marker></defs>
+</svg>

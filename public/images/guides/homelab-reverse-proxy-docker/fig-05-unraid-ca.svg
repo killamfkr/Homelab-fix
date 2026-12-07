@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">Unraid Community Applications paths</title>
+  <desc id="desc">GUI-first NPM or SWAG on Unraid versus Compose Caddy on the host or VM.</desc>
+  <rect width="1200" height="400" fill="#0f1419"/>
+  <text x="600" y="40" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="20" font-weight="600" text-anchor="middle">Unraid: Community Applications (GUI-first)</text>
+  <rect x="60" y="80" width="520" height="260" rx="8" fill="#21262d" stroke="#e5a00d"/>
+  <text x="320" y="115" fill="#f0c14b" font-size="15" font-weight="600" text-anchor="middle" font-family="system-ui">Stay on CA when GUI fits</text>
+  <text x="80" y="150" fill="#c9d1d9" font-size="12" font-family="system-ui">Apps ’ search:</text>
+  <text x="100" y="180" fill="#7ee787" font-family="ui-monospace,monospace" font-size="13">Nginx Proxy Manager</text>
+  <text x="380" y="180" fill="#8b949e" font-size="11" font-family="system-ui">popular, LE HTTP-01</text>
+  <text x="100" y="215" fill="#7ee787" font-family="ui-monospace,monospace" font-size="13">SWAG</text>
+  <text x="380" y="215" fill="#8b949e" font-size="11" font-family="system-ui">linuxserver; auth + proxy</text>
+  <text x="80" y="255" fill="#8b949e" font-size="11" font-family="system-ui">Map appdata to /mnt/user/appdata/&; publish 443 on the Unraid host.</text>
+  <text x="80" y="280" fill="#8b949e" font-size="11" font-family="system-ui">Good if you do not want a compose repo on the array.</text>
+  <rect x="620" y="80" width="520" height="260" rx="8" fill="#21262d" stroke="#3fb950"/>
+  <text x="880" y="115" fill="#3fb950" font-size="15" font-weight="600" text-anchor="middle" font-family="system-ui">Compose Caddy (this guide)</text>
+  <text x="640" y="155" fill="#c9d1d9" font-size="12" font-family="system-ui">Docker Compose Manager plugin or shell on tower:</text>
+  <text x="640" y="185" fill="#8b949e" font-size="11" font-family="system-ui">Stack lives in /mnt/user/appdata/caddy-proxy/</text>
+  <text x="640" y="215" fill="#8b949e" font-size="11" font-family="system-ui">DNS-01 + single Caddyfile in git</text>
+  <text x="640" y="255" fill="#8b949e" font-size="11" font-family="system-ui">Run parallel with NPM during migration; free port 443 before cutover.</text>
+  <text x="640" y="290" fill="#8b949e" font-size="11" font-family="system-ui">CA search for compose helper: Docker Compose Manager</text>
+  <text x="600" y="368" fill="#58a6ff" font-size="12" text-anchor="middle" font-family="system-ui">Curt preference: default to CA templates on Unraid when a one-container GUI meets the goal.</text>
+</svg>

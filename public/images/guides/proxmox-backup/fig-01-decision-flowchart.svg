@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Proxmox homelab backup decision flowchart</title>
+  <desc id="desc">Choose between local vzdump, dedicated PBS, same-node PBS, or media-only rsync based on goals and hardware.</desc>
+  <rect width="1200" height="900" fill="#0f1419"/>
+  <text x="600" y="44" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="22" font-weight="600" text-anchor="middle">Single-node Proxmox  pick a backup tier</text>
+  <rect x="420" y="70" width="360" height="56" rx="28" fill="#1f6feb" stroke="#58a6ff"/>
+  <text x="600" y="104" fill="#fff" font-size="15" text-anchor="middle" font-family="system-ui">Need to recover guests after disk / config mistake?</text>
+  <path d="M600 126 L600 160" stroke="#8b949e" stroke-width="2"/>
+  <polygon points="600,160 594,150 606,150" fill="#8b949e"/>
+  <rect x="80" y="165" width="320" height="88" rx="8" fill="#21262d" stroke="#6e7681"/>
+  <text x="240" y="198" fill="#e6edf3" font-size="14" text-anchor="middle" font-family="system-ui">Quick local snapshots only</text>
+  <text x="240" y="222" fill="#58a6ff" font-size="12" text-anchor="middle" font-family="system-ui">’ vzdump to local datastore</text>
+  <rect x="440" y="165" width="320" height="88" rx="8" fill="#238636" stroke="#3fb950"/>
+  <text x="600" y="198" fill="#fff" font-size="14" text-anchor="middle" font-family="system-ui">Incremental VM/CT history</text>
+  <text x="600" y="222" fill="#aff5b4" font-size="12" text-anchor="middle" font-family="system-ui">’ Proxmox Backup Server (PBS)</text>
+  <path d="M600 160 L240 165 M600 160 L600 165" stroke="#8b949e" stroke-width="2"/>
+  <rect x="800" y="165" width="320" height="88" rx="8" fill="#21262d" stroke="#6e7681"/>
+  <text x="960" y="198" fill="#e6edf3" font-size="14" text-anchor="middle" font-family="system-ui">Multi-TB Plex / Immich files</text>
+  <text x="960" y="222" fill="#f85149" font-size="12" text-anchor="middle" font-family="system-ui">’ NOT PBS  rsync/restic to NAS</text>
+  <path d="M600 253 L600 290" stroke="#3fb950" stroke-width="2"/>
+  <rect x="340" y="295" width="520" height="64" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="600" y="332" fill="#c9d1d9" font-size="14" text-anchor="middle" font-family="system-ui">Separate mini PC or spare machine for PBS? (recommended in r/homelab threads)</text>
+  <path d="M420 359 L260 400 M780 359 L940 400" stroke="#8b949e" stroke-width="2"/>
+  <rect x="80" y="405" width="360" height="100" rx="8" fill="#238636" stroke="#3fb950"/>
+  <text x="260" y="442" fill="#fff" font-size="15" font-weight="600" text-anchor="middle" font-family="system-ui">Yes  dedicated PBS</text>
+  <text x="260" y="468" fill="#aff5b4" font-size="12" text-anchor="middle" font-family="system-ui">Survives total PVE host loss</text>
+  <text x="260" y="488" fill="#aff5b4" font-size="12" text-anchor="middle" font-family="system-ui">USB/NAS datastore on PBS box</text>
+  <rect x="760" y="405" width="360" height="100" rx="8" fill="#8957e5" stroke="#a371f7"/>
+  <text x="940" y="442" fill="#fff" font-size="15" font-weight="600" text-anchor="middle" font-family="system-ui">No  PBS VM on same node</text>
+  <text x="940" y="468" fill="#e6c8ff" font-size="12" text-anchor="middle" font-family="system-ui">Better than nothing for guest rollback</text>
+  <text x="940" y="488" fill="#f85149" font-size="12" text-anchor="middle" font-family="system-ui">Chicken-and-egg if host dies</text>
+  <rect x="200" y="560" width="800" height="120" rx="8" fill="#1c2128" stroke="#6e7681"/>
+  <text x="600" y="598" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="middle" font-family="system-ui">Always add: host config safety net</text>
+  <text x="600" y="628" fill="#c9d1d9" font-size="13" text-anchor="middle" font-family="system-ui">PBS does not back up the Proxmox host OS  archive /etc/pve (+ network files) separately</text>
+  <text x="600" y="654" fill="#c9d1d9" font-size="13" text-anchor="middle" font-family="system-ui">Test one LXC/VM restore quarterly  untested backups are wishful thinking</text>
+  <rect x="200" y="720" width="800" height="140" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="240" y="758" fill="#58a6ff" font-size="13" font-family="system-ui">3-2-1 shorthand for homelabs:</text>
+  <text x="240" y="786" fill="#c9d1d9" font-size="12" font-family="system-ui">3 copies  production + PBS + off-box copy (NAS/USB/cloud)</text>
+  <text x="240" y="810" fill="#c9d1d9" font-size="12" font-family="system-ui">2 media types  NVMe on PVE, HDD on PBS or NAS</text>
+  <text x="240" y="834" fill="#c9d1d9" font-size="12" font-family="system-ui">1 off-site or at least another room  sync PBS datastore or config tarballs</text>
+</svg>

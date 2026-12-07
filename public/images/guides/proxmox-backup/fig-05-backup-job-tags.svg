@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" aria-labelledby="title desc">
+  <title id="title">Backup job selection and tags</title>
+  <desc id="desc">Use Datacenter backup job with include tag pbs-backup and exclude large bind-mount CTs tagged no-pbs.</desc>
+  <rect width="1200" height="580" fill="#0f1419"/>
+  <text x="600" y="40" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="21" font-weight="600" text-anchor="middle">Schedule backups  tags beat backup everything</text>
+  <rect x="80" y="70" width="520" height="380" rx="6" fill="#161b22" stroke="#30363d"/>
+  <text x="100" y="105" fill="#e6edf3" font-size="15" font-weight="600" font-family="system-ui">Datacenter ’ Backup ’ Add</text>
+  <text x="100" y="140" fill="#8b949e" font-size="12" font-family="system-ui">Storage</text>
+  <text x="280" y="140" fill="#3fb950" font-size="13" font-family="system-ui">pbs-homelab</text>
+  <text x="100" y="175" fill="#8b949e" font-size="12" font-family="system-ui">Schedule</text>
+  <text x="280" y="175" fill="#e6edf3" font-size="13" font-family="system-ui">daily 02:00</text>
+  <text x="100" y="210" fill="#8b949e" font-size="12" font-family="system-ui">Selection mode</text>
+  <text x="280" y="210" fill="#e6edf3" font-size="13" font-family="system-ui">Include selected VMs</text>
+  <text x="100" y="245" fill="#8b949e" font-size="12" font-family="system-ui">Mode</text>
+  <text x="280" y="245" fill="#e6edf3" font-size="13" font-family="system-ui">Snapshot</text>
+  <text x="100" y="280" fill="#8b949e" font-size="12" font-family="system-ui">Compression</text>
+  <text x="280" y="280" fill="#e6edf3" font-size="13" font-family="system-ui">zstd</text>
+  <text x="100" y="315" fill="#8b949e" font-size="12" font-family="system-ui">Retention</text>
+  <text x="280" y="315" fill="#e6edf3" font-size="13" font-family="system-ui">keep-last=7, keep-weekly=4, keep-monthly=3</text>
+  <text x="100" y="360" fill="#58a6ff" font-size="12" font-family="system-ui">Filter by tag: pbs-backup</text>
+  <text x="100" y="390" fill="#f85149" font-size="12" font-family="system-ui">Exclude VMID 120 (Plex CT + huge bind mount)</text>
+  <rect x="640" y="70" width="480" height="380" rx="6" fill="#21262d" stroke="#6e7681"/>
+  <text x="660" y="105" fill="#e6edf3" font-size="14" font-weight="600" font-family="system-ui">Tag guests in the UI or CLI</text>
+  <text x="660" y="145" fill="#c9d1d9" font-size="12" font-family="monospace">pct set 110 -tags pbs-backup</text>
+  <text x="660" y="175" fill="#c9d1d9" font-size="12" font-family="monospace">pct set 120 -tags no-pbs,large-media</text>
+  <text x="660" y="205" fill="#c9d1d9" font-size="12" font-family="monospace">qm set 101 -tags pbs-backup</text>
+  <rect x="660" y="240" width="440" height="90" rx="6" fill="#1c2128" stroke="#30363d"/>
+  <text x="680" y="270" fill="#aff5b4" font-size="12" font-family="system-ui">Include: HA VM, Pi-hole, Grafana, Docker host</text>
+  <text x="680" y="295" fill="#f85149" font-size="12" font-family="system-ui">Exclude: Plex LXC (backup OS only via tag if small rootfs)</text>
+  <text x="680" y="318" fill="#8b949e" font-size="11" font-family="system-ui">Media folder rsync runs separately</text>
+  <rect x="640" y="470" width="480" height="80" rx="6" fill="#238636" stroke="#3fb950"/>
+  <text x="880" y="505" fill="#fff" font-size="13" text-anchor="middle" font-family="system-ui">One-off test: vzdump 110 --storage pbs-homelab --mode snapshot</text>
+  <text x="880" y="530" fill="#aff5b4" font-size="11" text-anchor="middle" font-family="system-ui">Runs from shell before trusting the nightly job</text>
+</svg>

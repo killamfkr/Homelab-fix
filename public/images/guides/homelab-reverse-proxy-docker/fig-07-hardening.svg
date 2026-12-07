@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">Reverse proxy hardening checklist</title>
+  <desc id="desc">Security baseline for public homelab proxy endpoints.</desc>
+  <rect width="1200" height="360" fill="#0f1419"/>
+  <text x="600" y="40" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="20" font-weight="600" text-anchor="middle">Security baseline (public routes)</text>
+  <g font-family="system-ui" font-size="13" fill="#c9d1d9">
+    <text x="100" y="95"></text><text x="130" y="95">No admin UIs on the internet without SSO (Authelia, Pocket ID, Authentik) or VPN-only access</text>
+    <text x="100" y="130"></text><text x="130" y="130">Scoped Cloudflare API token; rotate if leaked</text>
+    <text x="100" y="165"></text><text x="130" y="165">Fail2ban or CrowdSec on the host / reverse-proxy logs</text>
+    <text x="100" y="200"></text><text x="130" y="200">Rate-limit at Cloudflare or Caddy (optional) on login paths</text>
+    <text x="100" y="235"></text><text x="130" y="235">Docker socket not mounted into Caddy (use static Caddyfile routes)</text>
+    <text x="100" y="270"></text><text x="130" y="270">Separate internal-only hostnames (split DNS or private DNS) for LAN admin</text>
+    <text x="100" y="305"></text><text x="130" y="305">Backup Caddyfile, .env (secrets excluded from git), and /data volume for certs</text>
+  </g>
+  <rect x="80" y="320" width="1040" height="28" rx="4" fill="#21262d"/>
+  <text x="600" y="340" fill="#f85149" font-size="11" text-anchor="middle" font-family="system-ui">Exposing port 443 is still exposing your homelab  treat every subdomain as production attack surface.</text>
+</svg>
