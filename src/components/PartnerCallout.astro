@@ -1,0 +1,46 @@
+---
+import { getPartner, isPartnerLinkReady, partnerGoPath } from "../data/partners";
+
+interface Props {
+  partnerId: string;
+  why?: string;
+}
+
+const { partnerId, why } = Astro.props;
+const partner = getPartner(partnerId);
+
+if (!partner) {
+  throw new Error(`Unknown partner id "${partnerId}" in PartnerCallout`);
+}
+
+const ready = isPartnerLinkReady(partner);
+const href = ready ? partnerGoPath(partner.id) : undefined;
+const body = why?.trim() || partner.defaultWhy;
+---
+
+<aside class="partner-callout" aria-label={`Partner recommendation: ${partner.label}`}>
+  <p class="partner-callout__eyebrow">Partner pick</p>
+  <h2 class="partner-callout__title">{partner.title}</h2>
+  <p class="partner-callout__why">{body}</p>
+  {
+    ready && href ? (
+      <a
+        class="partner-callout__cta"
+        href={href}
+        rel="sponsored noopener noreferrer"
+        target="_blank"
+      >
+        {partner.ctaLabel}
+      </a>
+    ) : (
+      <p class="partner-callout__pending">
+        Tracking link for {partner.label} is not configured yet — see our{" "}
+        <a href="/disclosure/">affiliate disclosure</a>.
+      </p>
+    )
+  }
+  <p class="partner-callout__micro">
+    We may earn a commission or referral bonus if you sign up.{" "}
+    <a href="/disclosure/">Disclosure</a>
+  </p>
+</aside>

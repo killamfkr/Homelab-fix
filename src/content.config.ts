@@ -9,6 +9,14 @@ const posts = defineCollection({
     pubDate: z.coerce.date(),
     tags: z.array(z.string()).default([]),
     category: z.string().optional(),
+    partners: z
+      .array(
+        z.object({
+          id: z.string(),
+          why: z.string().optional(),
+        }),
+      )
+      .optional(),
   }),
 });
 
