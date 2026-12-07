@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">Multi-iPhone Immich onboarding</title>
+  <desc id="desc">Each family member gets an account, server URL, and selective auto-backup in the iOS app.</desc>
+  <rect width="1200" height="400" fill="#0f1419"/>
+  <text x="600" y="40" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="20" font-weight="600" text-anchor="middle">Onboard every iPhone (one account each)</text>
+  <rect x="60" y="70" width="220" height="280" rx="8" fill="#21262d" stroke="#58a6ff"/>
+  <text x="170" y="105" fill="#58a6ff" font-size="13" font-weight="600" text-anchor="middle" font-family="system-ui">Admin (web)</text>
+  <text x="80" y="135" fill="#c9d1d9" font-size="11" font-family="system-ui">User Management</text>
+  <text x="80" y="158" fill="#8b949e" font-size="10" font-family="system-ui">Create user per person</text>
+  <text x="80" y="188" fill="#c9d1d9" font-size="11" font-family="system-ui">Enable upload quota</text>
+  <text x="80" y="211" fill="#8b949e" font-size="10" font-family="system-ui">optional storage limit</text>
+  <path d="M280 210 L340 210" stroke="#3fb950" stroke-width="2" fill="none" marker-end="url(#b)"/>
+  <rect x="340" y="70" width="220" height="280" rx="8" fill="#21262d" stroke="#3fb950"/>
+  <text x="450" y="105" fill="#3fb950" font-size="13" font-weight="600" text-anchor="middle" font-family="system-ui">Immich iOS app</text>
+  <text x="360" y="135" fill="#c9d1d9" font-size="11" font-family="system-ui">Server URL:</text>
+  <text x="360" y="158" fill="#7ee787" font-size="10" font-family="ui-monospace,monospace">https://photos.example.com</text>
+  <text x="360" y="188" fill="#8b949e" font-size="10" font-family="system-ui">or http://192.168.x.x:2283 on LAN</text>
+  <text x="360" y="218" fill="#c9d1d9" font-size="11" font-family="system-ui">Login with user creds</text>
+  <text x="360" y="248" fill="#c9d1d9" font-size="11" font-family="system-ui">Enable backup + WiFi only</text>
+  <path d="M560 210 L620 210" stroke="#3fb950" stroke-width="2" fill="none" marker-end="url(#b)"/>
+  <rect x="620" y="70" width="220" height="280" rx="8" fill="#21262d" stroke="#e5a00d"/>
+  <text x="730" y="105" fill="#f0c14b" font-size="13" font-weight="600" text-anchor="middle" font-family="system-ui">Repeat per phone</text>
+  <text x="640" y="145" fill="#8b949e" font-size="10" font-family="system-ui">Partner, teen, shared iPad</text>
+  <text x="640" y="175" fill="#c9d1d9" font-size="11" font-family="system-ui">Albums &amp; partner</text>
+  <text x="640" y="198" fill="#8b949e" font-size="10" font-family="system-ui">sharing in Immich UI</text>
+  <rect x="880" y="100" width="280" height="220" rx="8" fill="#161b22" stroke="#f85149"/>
+  <text x="1020" y="135" fill="#f85149" font-size="12" font-weight="600" text-anchor="middle" font-family="system-ui">Avoid</text>
+  <text x="900" y="170" fill="#c9d1d9" font-size="11" font-family="system-ui">One login shared by all phones</text>
+  <text x="900" y="200" fill="#c9d1d9" font-size="11" font-family="system-ui">SMB camera upload folder</text>
+  <text x="900" y="230" fill="#8b949e" font-size="10" font-family="system-ui">no faces / dedupe / timeline</text>
+  <text x="900" y="260" fill="#c9d1d9" font-size="11" font-family="system-ui">Nextcloud Photos</text>
+  <text x="900" y="283" fill="#8b949e" font-size="10" font-family="system-ui">OK sync; weaker gallery UX</text>
+  <defs><marker id="b" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#3fb950"/></marker></defs>
+</svg>
