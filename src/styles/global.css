@@ -200,6 +200,58 @@ a:hover {
   color: var(--accent-hover);
 }
 
+.site-footer__sep {
+  margin: 0 0.4rem;
+  color: var(--border);
+}
+
+.article-layout {
+  display: grid;
+  gap: 1.5rem 2rem;
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 960px) {
+  .article-layout {
+    grid-template-columns: minmax(0, 1fr) 10rem;
+    align-items: start;
+  }
+}
+
+.adsense {
+  max-width: var(--max-content);
+  margin: 0 0 1.25rem;
+  padding: 0.75rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  background: rgba(30, 40, 54, 0.45);
+  min-height: 0;
+}
+
+.adsense--sidebar {
+  display: none;
+  margin: 0;
+  max-width: none;
+  min-height: 12rem;
+}
+
+@media (min-width: 960px) {
+  .adsense--sidebar {
+    display: block;
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
+.adsense__label {
+  margin: 0 0 0.5rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
 .partner-callout {
   max-width: var(--max-content);
   margin: 0 0 1.75rem;

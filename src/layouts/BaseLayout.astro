@@ -9,6 +9,7 @@ interface Props {
 const { title, description = "Practical homelab guides and fixes from the HomeLab Publication Team." } = Astro.props;
 const pageTitle = title === "Homelab Fix" ? title : `${title} · Homelab Fix`;
 const year = new Date().getFullYear();
+const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -18,6 +19,16 @@ const year = new Date().getFullYear();
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {
+      adsenseClient && (
+        <script
+          is:inline
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
+          crossorigin="anonymous"
+        />
+      )
+    }
   </head>
   <body>
     <div class="page-wrap">
@@ -49,6 +60,8 @@ const year = new Date().getFullYear();
       <footer class="site-footer">
         <p>© {year} HomeLab Publication Team</p>
         <p class="site-footer__links">
+          <a href="/privacy/">Privacy</a>
+          <span class="site-footer__sep" aria-hidden="true">·</span>
           <a href="/disclosure/">Affiliate disclosure</a>
         </p>
       </footer>
