@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#35c5f4"/>
+  <rect x="50" y="40" width="1100" height="595" rx="10" fill="#1a1a2e"/>
+  <text x="600" y="95" fill="#35c5f4" font-family="system-ui" font-size="26" font-weight="600" text-anchor="middle">Figure 6  Sonarr download client</text>
+  <text x="120" y="150" fill="#8b949e" font-family="system-ui" font-size="14">Settings � Download Clients � +</text>
+  <rect x="120" y="180" width="960" height="380" rx="8" fill="#0d1117" stroke="#30363d"/>
+  <text x="160" y="230" fill="#7ee787" font-family="system-ui" font-size="14">Name:</text><text x="280" y="230" fill="#fff" font-family="ui-monospace" font-size="14">qBittorrent</text>
+  <text x="160" y="280" fill="#7ee787" font-family="system-ui" font-size="14">Host:</text><text x="280" y="280" fill="#ffa657" font-family="ui-monospace" font-size="16">gluetun</text>
+  <text x="160" y="330" fill="#7ee787" font-family="system-ui" font-size="14">Port:</text><text x="280" y="330" fill="#ffa657" font-family="ui-monospace" font-size="16">8080</text>
+  <text x="160" y="380" fill="#7ee787" font-family="system-ui" font-size="14">Category:</text><text x="280" y="380" fill="#fff" font-family="ui-monospace" font-size="14">tv-sonarr</text>
+  <text x="160" y="430" fill="#7ee787" font-family="system-ui" font-size="14">Use SSL:</text><text x="280" y="430" fill="#fff" font-family="ui-monospace" font-size="14">off</text>
+  <text x="160" y="500" fill="#f0883e" font-family="system-ui" font-size="13">Host must match Gluetun container name on the Docker network (not 127.0.0.1).</text>
+  <text x="600" y="600" fill="#6e7681" font-family="system-ui" font-size="12" text-anchor="middle">Radarr uses the same pattern; category movies-radarr</text>
+</svg>

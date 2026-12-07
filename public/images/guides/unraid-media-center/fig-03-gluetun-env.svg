@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#2d333b"/>
+  <text x="600" y="70" fill="#adbac7" font-family="system-ui" font-size="26" font-weight="600" text-anchor="middle">Figure 3  Gluetun template: key variables</text>
+  <rect x="80" y="110" width="1040" height="480" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <text x="120" y="160" fill="#7ee787" font-family="ui-monospace,monospace" font-size="15">VPN_SERVICE_PROVIDER=</text><text x="420" y="160" fill="#ffa657" font-family="ui-monospace,monospace" font-size="15">mullvad</text>
+  <text x="120" y="200" fill="#7ee787" font-family="ui-monospace,monospace" font-size="15">VPN_TYPE=</text><text x="280" y="200" fill="#ffa657" font-family="ui-monospace,monospace" font-size="15">wireguard</text>
+  <text x="120" y="240" fill="#7ee787" font-family="ui-monospace,monospace" font-size="15">WIREGUARD_PRIVATE_KEY=</text><text x="450" y="240" fill="#8b949e" font-family="ui-monospace,monospace" font-size="15">&lt;your-key&gt;</text>
+  <text x="120" y="280" fill="#7ee787" font-family="ui-monospace,monospace" font-size="15">SERVER_COUNTRIES=</text><text x="350" y="280" fill="#ffa657" font-family="ui-monospace,monospace" font-size="15">USA</text>
+  <text x="120" y="320" fill="#7ee787" font-family="ui-monospace,monospace" font-size="15">FIREWALL_OUTBOUND_SUBNETS=</text><text x="480" y="320" fill="#ffa657" font-family="ui-monospace,monospace" font-size="15">192.168.1.0/24</text>
+  <text x="120" y="360" fill="#7ee787" font-family="ui-monospace,monospace" font-size="15">HTTPPROXY=</text><text x="280" y="360" fill="#ffa657" font-family="ui-monospace,monospace" font-size="15">on</text>
+  <text x="120" y="420" fill="#c9d1d9" font-family="system-ui" font-size="14">Host port 8080 � container 8080 (qBittorrent Web UI via Gluetun)</text>
+  <text x="120" y="460" fill="#c9d1d9" font-family="system-ui" font-size="14">Volume: /mnt/user/appdata/gluetun � /gluetun</text>
+  <text x="120" y="520" fill="#f85149" font-family="system-ui" font-size="13">Set FIREWALL_OUTBOUND_SUBNETS to your LAN CIDR so local *arr apps can reach the Web UI.</text>
+</svg>

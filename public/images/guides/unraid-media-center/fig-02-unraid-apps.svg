@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#2d333b"/>
+  <rect x="40" y="40" width="1120" height="595" rx="12" fill="#22272e" stroke="#444c56"/>
+  <text x="600" y="100" fill="#adbac7" font-family="system-ui" font-size="28" font-weight="600" text-anchor="middle">Figure 2  Unraid Apps (Community Applications)</text>
+  <rect x="120" y="160" width="960" height="56" rx="8" fill="#1c2128" stroke="#6e7681"/>
+  <text x="140" y="195" fill="#8b949e" font-family="system-ui" font-size="18">Search: gluetun</text>
+  <rect x="120" y="240" width="460" height="120" rx="8" fill="#1f6feb33" stroke="#58a6ff"/>
+  <text x="350" y="290" fill="#e6edf3" font-family="system-ui" font-size="16" text-anchor="middle">Gluetun</text>
+  <text x="350" y="318" fill="#8b949e" font-family="system-ui" font-size="13" text-anchor="middle">VPN client container</text>
+  <rect x="620" y="240" width="460" height="120" rx="8" fill="#1c2128" stroke="#6e7681"/>
+  <text x="850" y="290" fill="#e6edf3" font-family="system-ui" font-size="16" text-anchor="middle">linuxserver/prowlarr</text>
+  <text x="850" y="318" fill="#8b949e" font-family="system-ui" font-size="13" text-anchor="middle">Indexer manager</text>
+  <text x="600" y="420" fill="#768390" font-family="system-ui" font-size="14" text-anchor="middle">Placeholder  swap with Unraid CA screenshot when available</text>
+  <text x="600" y="560" fill="#545d68" font-family="system-ui" font-size="12" text-anchor="middle">Unraid 6.12+ � Apps tab � search templates by name</text>
+</svg>

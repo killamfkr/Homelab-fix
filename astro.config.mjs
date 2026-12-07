@@ -1,5 +1,5 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://github.com/killamfkr/Homelab-fix",
+  site: "https://homelab.dipolar.cc",
 });

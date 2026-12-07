@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#2d333b"/>
+  <text x="600" y="65" fill="#adbac7" font-family="system-ui" font-size="26" font-weight="600" text-anchor="middle">Figure 5  Prowlarr: indexers and app sync</text>
+  <rect x="80" y="100" width="500" height="500" rx="10" fill="#22272e" stroke="#444c56"/>
+  <text x="330" y="145" fill="#539bf5" font-family="system-ui" font-size="18" text-anchor="middle">Indexers</text>
+  <rect x="120" y="170" width="420" height="44" rx="6" fill="#1c2128"/><text x="140" y="198" fill="#c9d1d9" font-family="system-ui" font-size="14">Nyaa (public example)</text>
+  <rect x="120" y="230" width="420" height="44" rx="6" fill="#1c2128"/><text x="140" y="258" fill="#c9d1d9" font-family="system-ui" font-size="14">IPTorrents (private  your account)</text>
+  <rect x="620" y="100" width="500" height="500" rx="10" fill="#22272e" stroke="#444c56"/>
+  <text x="870" y="145" fill="#57ab5a" font-family="system-ui" font-size="18" text-anchor="middle">Settings � Apps</text>
+  <rect x="660" y="180" width="420" height="70" rx="6" fill="#23863633" stroke="#3fb950"/>
+  <text x="870" y="215" fill="#e6edf3" font-family="system-ui" font-size="15" text-anchor="middle">Sonarr</text>
+  <text x="870" y="238" fill="#8b949e" font-family="system-ui" font-size="12" text-anchor="middle">Sync Level: Full</text>
+  <rect x="660" y="270" width="420" height="70" rx="6" fill="#23863633" stroke="#3fb950"/>
+  <text x="870" y="305" fill="#e6edf3" font-family="system-ui" font-size="15" text-anchor="middle">Radarr</text>
+  <text x="870" y="328" fill="#8b949e" font-family="system-ui" font-size="12" text-anchor="middle">Sync Level: Full</text>
+  <path d="M580 300 L620 300" stroke="#f0883e" stroke-width="3"/><text x="595" y="290" fill="#f0883e" font-size="11">sync</text>
+</svg>

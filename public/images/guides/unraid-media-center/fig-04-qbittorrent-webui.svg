@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#1e5631"/>
+  <rect x="60" y="50" width="1080" height="575" rx="8" fill="#fff"/>
+  <rect x="60" y="50" width="1080" height="48" fill="#1976d2"/>
+  <text x="100" y="82" fill="#fff" font-family="system-ui" font-size="20">qBittorrent v4.x  Web UI</text>
+  <text x="1000" y="82" fill="#b3d4fc" font-family="system-ui" font-size="14" text-anchor="end">http://tower:8080</text>
+  <rect x="100" y="130" width="1000" height="40" fill="#e3f2fd"/>
+  <text x="120" y="156" fill="#1565c0" font-family="system-ui" font-size="14">Connection status: connected via tun0 (VPN)</text>
+  <text x="600" y="220" fill="#333" font-family="system-ui" font-size="28" font-weight="600" text-anchor="middle">Figure 4  qBittorrent behind Gluetun</text>
+  <text x="600" y="280" fill="#666" font-family="system-ui" font-size="16" text-anchor="middle">Default login: admin / check container logs for temporary password</text>
+  <rect x="200" y="320" width="800" height="120" rx="6" fill="#f5f5f5" stroke="#ccc"/>
+  <text x="600" y="365" fill="#444" font-family="ui-monospace,monospace" font-size="14" text-anchor="middle">Save path: /downloads/complete</text>
+  <text x="600" y="395" fill="#444" font-family="ui-monospace,monospace" font-size="14" text-anchor="middle">Incomplete: /downloads/incomplete</text>
+  <text x="600" y="560" fill="#888" font-family="system-ui" font-size="12" text-anchor="middle">Placeholder UI mock  verify WAN IP differs from ISP when VPN is up</text>
+</svg>
