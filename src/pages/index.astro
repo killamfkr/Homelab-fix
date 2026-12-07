@@ -1,0 +1,29 @@
+---
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("posts")).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Homelab Fix</title>
+    <meta name="description" content="Practical homelab guides and fixes." />
+  </head>
+  <body>
+    <main>
+      <h1>Homelab Fix</h1>
+      <p>Practical self-hosting guides from the OpenMausBot publication team.</p>
+      <ul>
+        {posts.map((post) => (
+          <li>
+            <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+            <span> — {post.data.pubDate.toISOString().slice(0, 10)}</span>
+          </li>
+        ))}
+      </ul>
+    </main>
+  </body>
+</html>
