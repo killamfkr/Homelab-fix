@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#1a0f2e"/>
+  <rect x="80" y="60" width="1040" height="555" rx="12" fill="#2d1f4a"/>
+  <text x="600" y="120" fill="#e5a00d" font-family="system-ui" font-size="28" font-weight="700" text-anchor="middle">Plex</text>
+  <text x="600" y="165" fill="#c9b8e8" font-family="system-ui" font-size="22" text-anchor="middle">Figure 8  Add libraries</text>
+  <rect x="140" y="200" width="920" height="80" rx="8" fill="#3d2a5c" stroke="#e5a00d"/>
+  <text x="180" y="240" fill="#fff" font-family="system-ui" font-size="17">Movies</text>
+  <text x="180" y="265" fill="#a89cc8" font-family="ui-monospace" font-size="14">/mnt/user/media/movies</text>
+  <rect x="140" y="300" width="920" height="80" rx="8" fill="#3d2a5c" stroke="#e5a00d"/>
+  <text x="180" y="340" fill="#fff" font-family="system-ui" font-size="17">TV Shows</text>
+  <text x="180" y="365" fill="#a89cc8" font-family="ui-monospace" font-size="14">/mnt/user/media/tv</text>
+  <text x="600" y="450" fill="#b8a8d8" font-family="system-ui" font-size="14" text-anchor="middle">Claim server at plex.tv/claim with PLEX_CLAIM token in container env</text>
+  <text x="600" y="520" fill="#8b7aa8" font-family="system-ui" font-size="13" text-anchor="middle">Hardware transcoding: Intel iGPU � Settings � Transcoder � Use hardware acceleration [NEEDS VERIFICATION per CPU]</text>
+</svg>

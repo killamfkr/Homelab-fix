@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#2d333b"/>
+  <text x="600" y="70" fill="#f47067" font-family="system-ui" font-size="26" font-weight="600" text-anchor="middle">Figure 7  Radarr root folders</text>
+  <rect x="100" y="120" width="1000" height="200" rx="10" fill="#22272e" stroke="#444c56"/>
+  <text x="140" y="170" fill="#adbac7" font-family="system-ui" font-size="16">Settings � Media Management � Root Folders</text>
+  <rect x="140" y="200" width="920" height="50" rx="6" fill="#1c2128" stroke="#6e7681"/>
+  <text x="160" y="232" fill="#57ab5a" font-family="ui-monospace" font-size="15">/movies</text>
+  <text x="400" y="232" fill="#768390" font-family="system-ui" font-size="13">� host /mnt/user/media/movies</text>
+  <rect x="100" y="360" width="1000" height="200" rx="10" fill="#22272e" stroke="#444c56"/>
+  <text x="140" y="410" fill="#adbac7" font-family="system-ui" font-size="16">Sonarr equivalent</text>
+  <rect x="140" y="440" width="920" height="50" rx="6" fill="#1c2128" stroke="#6e7681"/>
+  <text x="160" y="472" fill="#57ab5a" font-family="ui-monospace" font-size="15">/tv</text>
+  <text x="400" y="472" fill="#768390" font-family="system-ui" font-size="13">� host /mnt/user/media/tv</text>
+  <text x="600" y="620" fill="#545d68" font-family="system-ui" font-size="12" text-anchor="middle">Container paths must match volume mappings in each template</text>
+</svg>
