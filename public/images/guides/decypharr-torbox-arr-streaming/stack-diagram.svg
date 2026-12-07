@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Decypharr debrid streaming stack</title>
+  <desc id="desc">Arr apps talk to Decypharr as qBittorrent; TorBox caches torrents; symlinks land in Plex libraries.</desc>
+  <rect width="1200" height="675" fill="#0f1419"/>
+  <text x="600" y="48" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="22" font-weight="600" text-anchor="middle">Debrid streaming — Decypharr emulates qBittorrent on :8282</text>
+  <rect x="60" y="100" width="180" height="72" rx="8" fill="#1f6feb" stroke="#58a6ff"/>
+  <text x="150" y="132" fill="#fff" font-size="15" text-anchor="middle" font-family="system-ui">Prowlarr</text>
+  <rect x="300" y="90" width="170" height="64" rx="8" fill="#238636" stroke="#3fb950"/>
+  <text x="385" y="128" fill="#fff" font-size="15" text-anchor="middle" font-family="system-ui">Sonarr</text>
+  <rect x="300" y="170" width="170" height="64" rx="8" fill="#238636" stroke="#3fb950"/>
+  <text x="385" y="208" fill="#fff" font-size="15" text-anchor="middle" font-family="system-ui">Radarr</text>
+  <rect x="540" y="100" width="240" height="130" rx="8" fill="#da3633" stroke="#f85149"/>
+  <text x="660" y="138" fill="#fff" font-size="16" text-anchor="middle" font-family="system-ui">Decypharr</text>
+  <text x="660" y="162" fill="#ffdcd7" font-size="12" text-anchor="middle" font-family="system-ui">qBittorrent API :8282</text>
+  <text x="660" y="182" fill="#ffdcd7" font-size="11" text-anchor="middle" font-family="system-ui">DFS / rclone mount → TorBox</text>
+  <path d="M470 122 L540 145 M470 202 L540 175" stroke="#3fb950" stroke-width="2" fill="none"/>
+  <rect x="840" y="110" width="220" height="90" rx="8" fill="#1c2128" stroke="#6e7681"/>
+  <text x="950" y="148" fill="#e6edf3" font-size="14" text-anchor="middle" font-family="system-ui">TorBox (debrid)</text>
+  <text x="950" y="172" fill="#8b949e" font-size="11" text-anchor="middle" font-family="system-ui">cached torrent hashes</text>
+  <path d="M780 165 L840 155" stroke="#8b949e" stroke-width="2" fill="none"/>
+  <rect x="300" y="320" width="520" height="80" rx="8" fill="#1c2128" stroke="#6e7681"/>
+  <text x="560" y="355" fill="#e6edf3" font-size="15" text-anchor="middle" font-family="system-ui">/mnt/user/media — symlinks from /mnt/user/decypharr/qbit</text>
+  <path d="M660 230 L560 320" stroke="#3fb950" stroke-width="2" fill="none"/>
+  <rect x="900" y="320" width="200" height="80" rx="8" fill="#e5a00d" stroke="#f0c14b"/>
+  <text x="1000" y="358" fill="#0f1419" font-size="16" font-weight="600" text-anchor="middle" font-family="system-ui">Plex</text>
+  <rect x="60" y="450" width="1080" height="160" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="90" y="490" fill="#58a6ff" font-size="13" font-family="system-ui">Categories sonarr / radarr must match Decypharr Arr links · identical paths in every container</text>
+  <text x="90" y="520" fill="#c9d1d9" font-size="12" font-family="system-ui">Referral: https://dipolar.cc/go/torbox (disclosed on Homelab Fix)</text>
+</svg>

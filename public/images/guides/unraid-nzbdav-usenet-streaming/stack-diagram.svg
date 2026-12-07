@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Usenet streaming stack on Unraid</title>
+  <desc id="desc">Prowlarr and Arr apps send NZBs to NzbDAV; Plex reads symlinks in library folders; Usenet provider streams on play.</desc>
+  <rect width="1200" height="675" fill="#0f1419"/>
+  <text x="600" y="48" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="22" font-weight="600" text-anchor="middle">Usenet streaming — same paths across every container</text>
+  <rect x="60" y="100" width="180" height="72" rx="8" fill="#1f6feb" stroke="#58a6ff"/>
+  <text x="150" y="132" fill="#fff" font-size="15" text-anchor="middle" font-family="system-ui">Prowlarr</text>
+  <text x="150" y="152" fill="#c9d1d9" font-size="11" text-anchor="middle" font-family="system-ui">Usenet indexers</text>
+  <rect x="300" y="90" width="170" height="64" rx="8" fill="#238636" stroke="#3fb950"/>
+  <text x="385" y="128" fill="#fff" font-size="15" text-anchor="middle" font-family="system-ui">Sonarr</text>
+  <rect x="300" y="170" width="170" height="64" rx="8" fill="#238636" stroke="#3fb950"/>
+  <text x="385" y="208" fill="#fff" font-size="15" text-anchor="middle" font-family="system-ui">Radarr</text>
+  <path d="M240 136 L300 122 M240 136 L300 202" stroke="#8b949e" stroke-width="2" fill="none"/>
+  <rect x="540" y="110" width="220" height="120" rx="8" fill="#8957e5" stroke="#a371f7"/>
+  <text x="650" y="148" fill="#fff" font-size="16" text-anchor="middle" font-family="system-ui">NzbDAV</text>
+  <text x="650" y="172" fill="#c9d1d9" font-size="12" text-anchor="middle" font-family="system-ui">SABnzbd API :3000</text>
+  <text x="650" y="192" fill="#c9d1d9" font-size="11" text-anchor="middle" font-family="system-ui">completed-symlinks → library</text>
+  <path d="M470 122 L540 150 M470 202 L540 180" stroke="#3fb950" stroke-width="2" fill="none"/>
+  <rect x="820" y="100" width="260" height="64" rx="8" fill="#1c2128" stroke="#6e7681"/>
+  <text x="950" y="128" fill="#e6edf3" font-size="14" text-anchor="middle" font-family="system-ui">/mnt/user/nzbdav (shared)</text>
+  <text x="950" y="148" fill="#8b949e" font-size="11" text-anchor="middle" font-family="system-ui">NOT the Arr root folder</text>
+  <rect x="300" y="320" width="520" height="80" rx="8" fill="#1c2128" stroke="#6e7681"/>
+  <text x="560" y="355" fill="#e6edf3" font-size="15" text-anchor="middle" font-family="system-ui">/mnt/user/media/tv · /mnt/user/media/movies</text>
+  <text x="560" y="378" fill="#8b949e" font-size="12" text-anchor="middle" font-family="system-ui">symlinks / STRM only — Plex libraries here</text>
+  <path d="M650 230 L560 320" stroke="#3fb950" stroke-width="2" fill="none"/>
+  <rect x="900" y="320" width="200" height="80" rx="8" fill="#e5a00d" stroke="#f0c14b"/>
+  <text x="1000" y="358" fill="#0f1419" font-size="16" font-weight="600" text-anchor="middle" font-family="system-ui">Plex</text>
+  <rect x="60" y="450" width="1080" height="160" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="90" y="490" fill="#58a6ff" font-size="13" font-family="system-ui">Play: Plex opens symlink → NzbDAV fetches article ranges from your NNTP provider</text>
+  <text x="90" y="520" fill="#c9d1d9" font-size="12" font-family="system-ui">Rule: root folders stay on normal shares; never set Sonarr/Radarr root on the rclone/WebDAV mount.</text>
+  <text x="90" y="550" fill="#c9d1d9" font-size="12" font-family="system-ui">Every container that imports or plays must mount the same host paths at identical container paths.</text>
+</svg>
