@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">What Proxmox backups actually protect</title>
+  <desc id="desc">Layers: guest disks via PBS, bind-mount data separately, host /etc/pve configs manually.</desc>
+  <rect width="1200" height="520" fill="#0f1419"/>
+  <text x="600" y="42" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="22" font-weight="600" text-anchor="middle">Three things people confuse  back each differently</text>
+  <rect x="80" y="80" width="320" height="180" rx="10" fill="#238636" stroke="#3fb950"/>
+  <text x="240" y="118" fill="#fff" font-size="16" font-weight="600" text-anchor="middle" font-family="system-ui">Guest VM / LXC disks</text>
+  <text x="240" y="148" fill="#aff5b4" font-size="13" text-anchor="middle" font-family="system-ui">PBS or vzdump</text>
+  <text x="240" y="178" fill="#c9d1d9" font-size="12" text-anchor="middle" font-family="system-ui">OS, apps, small appdata</text>
+  <text x="240" y="202" fill="#c9d1d9" font-size="12" text-anchor="middle" font-family="system-ui">inside the virtual disk image</text>
+  <text x="240" y="236" fill="#8b949e" font-size="11" text-anchor="middle" font-family="system-ui">Home Assistant VM, Pi-hole LXC, Docker host VM</text>
+  <rect x="440" y="80" width="320" height="180" rx="10" fill="#e5a00d" stroke="#f0c14b"/>
+  <text x="600" y="118" fill="#0f1419" font-size="16" font-weight="600" text-anchor="middle" font-family="system-ui">Bind-mounted host paths</text>
+  <text x="600" y="148" fill="#3d2f00" font-size="13" text-anchor="middle" font-family="system-ui">NOT in the backup image</text>
+  <text x="600" y="178" fill="#3d2f00" font-size="12" text-anchor="middle" font-family="system-ui">Plex movies, Immich originals</text>
+  <text x="600" y="202" fill="#3d2f00" font-size="12" text-anchor="middle" font-family="system-ui">live on ZFS/dir on PVE host</text>
+  <text x="600" y="236" fill="#6a5a20" font-size="11" text-anchor="middle" font-family="system-ui">rsync, restic, or NAS replication</text>
+  <rect x="800" y="80" width="320" height="180" rx="10" fill="#1f6feb" stroke="#58a6ff"/>
+  <text x="960" y="118" fill="#fff" font-size="16" font-weight="600" text-anchor="middle" font-family="system-ui">PVE host definition</text>
+  <text x="960" y="148" fill="#c9d1d9" font-size="13" text-anchor="middle" font-family="system-ui">/etc/pve cluster database</text>
+  <text x="960" y="178" fill="#c9d1d9" font-size="12" text-anchor="middle" font-family="system-ui">VMIDs, networks, storage.cfg</text>
+  <text x="960" y="202" fill="#c9d1d9" font-size="12" text-anchor="middle" font-family="system-ui">not included in guest backups</text>
+  <text x="960" y="236" fill="#8b949e" font-size="11" text-anchor="middle" font-family="system-ui">weekly tar + off-box copy</text>
+  <rect x="80" y="300" width="1040" height="180" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="120" y="340" fill="#f85149" font-size="14" font-family="system-ui">Forum mistake:</text>
+  <text x="120" y="368" fill="#c9d1d9" font-size="13" font-family="system-ui">Backing up a Plex LXC captures the container OS, not 6 TB on /mnt/media unless that path is a disk inside the CT.</text>
+  <text x="120" y="400" fill="#c9d1d9" font-size="13" font-family="system-ui">Forum fear:</text>
+  <text x="120" y="428" fill="#c9d1d9" font-size="13" font-family="system-ui">Reinstalling Proxmox on new hardware  restore guests from PBS, then re-apply /etc/pve tarball and storage layout.</text>
+  <text x="120" y="456" fill="#58a6ff" font-size="13" font-family="system-ui">Rule of thumb: PBS for everything you would hate to rebuild by hand; rsync for files you can re-download but prefer not to.</text>
+</svg>

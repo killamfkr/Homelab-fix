@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-labelledby="title desc">
+  <title id="title">Caddy vs Traefik homelab matrix</title>
+  <desc id="desc">Comparison of config style, Docker integration, and when each proxy fits.</desc>
+  <rect width="1200" height="480" fill="#0f1419"/>
+  <text x="600" y="38" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="20" font-weight="600" text-anchor="middle">Caddy vs Traefik (homelab-sized)</text>
+  <rect x="80" y="60" width="1040" height="36" fill="#21262d"/>
+  <text x="280" y="84" fill="#8b949e" font-size="12" font-weight="600" text-anchor="middle" font-family="system-ui">Topic</text>
+  <text x="580" y="84" fill="#3fb950" font-size="12" font-weight="600" text-anchor="middle" font-family="system-ui">Caddy (this guide)</text>
+  <text x="900" y="84" fill="#58a6ff" font-size="12" font-weight="600" text-anchor="middle" font-family="system-ui">Traefik</text>
+  <g font-family="system-ui" font-size="11" fill="#c9d1d9">
+    <rect x="80" y="96" width="1040" height="48" fill="#161b22"/><text x="100" y="126">Config style</text><text x="520" y="126" text-anchor="middle">Caddyfile or JSON; one file in git</text><text x="900" y="126" text-anchor="middle">Static YAML + Docker labels</text>
+    <rect x="80" y="144" width="1040" height="48" fill="#1c2128"/><text x="100" y="174">New container route</text><text x="520" y="174" text-anchor="middle">Add site block + reload</text><text x="900" y="174" text-anchor="middle">Add labels; auto-discover</text>
+    <rect x="80" y="192" width="1040" height="48" fill="#161b22"/><text x="100" y="222">Learning curve from NPM</text><text x="520" y="222" text-anchor="middle">Lower  reads like nginx-lite</text><text x="900" y="222" text-anchor="middle">Steeper label vocabulary</text>
+    <rect x="80" y="240" width="1040" height="48" fill="#1c2128"/><text x="100" y="270">Multi-host / K8s</text><text x="520" y="270" text-anchor="middle">Fine; file provider scales</text><text x="900" y="270" text-anchor="middle">Stronger ecosystem fit</text>
+    <rect x="80" y="288" width="1040" height="48" fill="#161b22"/><text x="100" y="318">Cloudflare DNS-01</text><text x="520" y="318" text-anchor="middle">caddy-dns/cloudflare plugin</text><text x="900" y="318" text-anchor="middle">certificatesResolvers + provider</text>
+    <rect x="80" y="336" width="1040" height="48" fill="#1c2128"/><text x="100" y="366">Pick when</text><text x="520" y="366" text-anchor="middle">You want one backup file</text><text x="900" y="366" text-anchor="middle">Many dynamic containers</text>
+  </g>
+  <rect x="80" y="400" width="1040" height="60" rx="6" fill="#21262d" stroke="#30363d"/>
+  <text x="100" y="428" fill="#e6edf3" font-size="12" font-family="system-ui">Both beat raw IP:port for TLS and hostname routing. Traefik is the better default when almost every route is declared with Docker labels.</text>
+  <text x="100" y="448" fill="#8b949e" font-size="11" font-family="system-ui">Forum threads (r/selfhosted, 20252026): split between stay on NPM and switch for SSO/middleware; parallel run reduces risk.</text>
+</svg>

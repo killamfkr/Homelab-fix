@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">Backup tier comparison table</title>
+  <desc id="desc">Compare local vzdump, dedicated PBS, same-node PBS, and media rsync for homelab use cases.</desc>
+  <rect width="1200" height="400" fill="#0f1419"/>
+  <text x="600" y="38" fill="#e6edf3" font-family="system-ui,sans-serif" font-size="20" font-weight="600" text-anchor="middle">Tier comparison (single-node homelab)</text>
+  <rect x="60" y="60" width="1080" height="36" fill="#21262d"/>
+  <text x="100" y="84" fill="#e6edf3" font-size="13" font-weight="600" font-family="system-ui">Method</text>
+  <text x="320" y="84" fill="#e6edf3" font-size="13" font-weight="600" font-family="system-ui">Protects</text>
+  <text x="600" y="84" fill="#e6edf3" font-size="13" font-weight="600" font-family="system-ui">Survives dead PVE box?</text>
+  <text x="880" y="84" fill="#e6edf3" font-size="13" font-weight="600" font-family="system-ui">Homelab fit</text>
+  <rect x="60" y="96" width="1080" height="64" fill="#161b22" stroke="#30363d"/>
+  <text x="100" y="125" fill="#58a6ff" font-size="12" font-family="system-ui">vzdump ’ local</text>
+  <text x="320" y="125" fill="#c9d1d9" font-size="12" font-family="system-ui">Guests on same disk</text>
+  <text x="600" y="125" fill="#f85149" font-size="12" font-family="system-ui">No</text>
+  <text x="880" y="125" fill="#c9d1d9" font-size="12" font-family="system-ui">Fast rollback, not DR</text>
+  <rect x="60" y="160" width="1080" height="64" fill="#1c2128" stroke="#30363d"/>
+  <text x="100" y="189" fill="#3fb950" font-size="12" font-family="system-ui">PBS dedicated</text>
+  <text x="320" y="189" fill="#c9d1d9" font-size="12" font-family="system-ui">Guests + incremental</text>
+  <text x="600" y="189" fill="#3fb950" font-size="12" font-family="system-ui">Yes (if datastore separate)</text>
+  <text x="880" y="189" fill="#aff5b4" font-size="12" font-family="system-ui">Default recommendation</text>
+  <rect x="60" y="224" width="1080" height="64" fill="#161b22" stroke="#30363d"/>
+  <text x="100" y="253" fill="#a371f7" font-size="12" font-family="system-ui">PBS VM same node</text>
+  <text x="320" y="253" fill="#c9d1d9" font-size="12" font-family="system-ui">Guests if disk OK</text>
+  <text x="600" y="253" fill="#f85149" font-size="12" font-family="system-ui">Usually no</text>
+  <text x="880" y="253" fill="#c9d1d9" font-size="12" font-family="system-ui">Budget / learning only</text>
+  <rect x="60" y="288" width="1080" height="64" fill="#1c2128" stroke="#30363d"/>
+  <text x="100" y="317" fill="#f0c14b" font-size="12" font-family="system-ui">rsync media</text>
+  <text x="320" y="317" fill="#c9d1d9" font-size="12" font-family="system-ui">Bind-mount files</text>
+  <text x="600" y="317" fill="#3fb950" font-size="12" font-family="system-ui">Yes (if NAS safe)</text>
+  <text x="880" y="317" fill="#c9d1d9" font-size="12" font-family="system-ui">Pair with PBS, not replace</text>
+  <text x="600" y="380" fill="#8b949e" font-size="11" text-anchor="middle" font-family="system-ui">Host /etc/pve: separate tar job  applies to every tier</text>
+</svg>
