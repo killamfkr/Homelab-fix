@@ -11,9 +11,17 @@
 ## Active Pipeline
 - [x] Forum sweep + P1 pair published (2026-12-07, PR #5 → `main` `431cd70`)
 - [x] `unraid-immich-family-backup` published + outreach on r/unRAID `1yc8crw` (2026-12-07, Composio Reddit)
-- [ ] **Traffic/monetization (2026-12-07):** Content + plumbing done in workspace; **publish** — merge [PR #7](https://github.com/killamfkr/Homelab-fix/pull/7) + both monetized guides + deploy (`/go/torbox/` not live yet). Outreach queue: `tasks/2026-12-07-traffic-outreach-targets.md` (10 open threads)
-- [x] TorBox referral in `src/data/partners.ts` (default + env override). [ ] Eweka partner URL still pending.
+- [x] Monetization plumbing merged (#7 #8); live: `dipolar.cc/disclosure/`, `https://dipolar.cc/go/torbox`, `ads.txt`. Four guides on site; **no nzbdav/decypharr posts on `main` yet**.
+- [x] **Rory revenue sprint handoff (2026-12-07):** `tasks/2026-12-07-traffic-outreach-targets.md` (12 live-guide threads); `research/2026-12-07-unraid-nzbdav-usenet-streaming.md`; `research/2026-12-07-decypharr-torbox-arr-streaming.md`.
+- [ ] **Revenue sprint (2026-12-07, Marcus → Devon/Kira):** Two monetized drafts from nzbdav/decypharr briefs (Devon); PR + Tower deploy (Kira).
+- [x] TorBox referral in `src/data/partners.ts`. [ ] **Eweka affiliate:** deferred — program favors **established sites**; NZBDAV guide is traffic/SEO + link to TorBox guide, not Eweka CTA. Revisit affiliate apply after months of posts + traffic. [ ] AdSense slot IDs when approved.
 - [ ] Backlog briefs (P2–P3): Tailscale subnet router (`research/2026-12-07-tailscale-subnet-router-proxmox.md`), NUT UPS (`research/2026-12-07-nut-ups-unraid-proxmox.md`)
+
+## Growth & profit (standing plan — 2026-12-07)
+- **Playbook:** `tasks/2026-12-07-growth-and-monetization-playbook.md` — free traffic (forum help + SEO), 2 guides/month, outreach per launch.
+- **Revenue priority (2026-12-07):** **TorBox** (Decypharr guide + outreach) first; AdSense when approved; Eweka affiliate **not** near-term.
+- **Outreach:** Queue `tasks/2026-12-07-traffic-outreach-targets.md` (12 threads, 4 live guides). Immich `1yc8crw` done. Spot-check top 3 threads before comment.
+- **In flight:** Devon — nzbdav (no Eweka callout) + decypharr (TorBox); Kira — PR/deploy.
 
 ## Published Archive (Do Not Duplicate)
 - 2026-12-07 | unraid-media-center-plex-arr-vpn | unraid, plex, sonarr, radarr, prowlarr, qbittorrent, vpn, gluetun

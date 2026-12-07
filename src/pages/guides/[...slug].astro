@@ -1,0 +1,48 @@
+---
+/**
+ * Canonical posts also live under /guides/ — in-article links use that path.
+ * Same template as src/pages/posts/[...slug].astro.
+ */
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PartnerCallout from "../../components/PartnerCallout.astro";
+import AdSense from "../../components/AdSense.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts");
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <a class="back-link" href="/">← All guides</a>
+  <div class="article-layout">
+    <article class="article">
+      <header class="article-header">
+        <h1>{post.data.title}</h1>
+        <p class="article-meta">
+          Published {post.data.pubDate.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          })}
+        </p>
+      </header>
+      <AdSense variant="article" />
+      {
+        post.data.partners?.map((entry) => (
+          <PartnerCallout partnerId={entry.id} why={entry.why} />
+        ))
+      }
+      <div class="prose">
+        <Content />
+      </div>
+    </article>
+    <AdSense variant="sidebar" />
+  </div>
+</BaseLayout>
