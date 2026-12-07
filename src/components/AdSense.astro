@@ -1,0 +1,35 @@
+---
+interface Props {
+  variant: "article" | "sidebar";
+}
+
+const { variant } = Astro.props;
+const client = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+const slot =
+  variant === "article"
+    ? import.meta.env.PUBLIC_ADSENSE_SLOT_ARTICLE
+    : import.meta.env.PUBLIC_ADSENSE_SLOT_SIDEBAR;
+
+const enabled = Boolean(client && slot);
+---
+
+{
+  enabled && (
+    <aside
+      class:list={["adsense", `adsense--${variant}`]}
+      aria-label="Advertisement"
+      data-adsense-variant={variant}
+    >
+      <p class="adsense__label">Advertisement</p>
+      <ins
+        class="adsbygoogle"
+        style="display:block"
+        data-ad-client={client}
+        data-ad-slot={slot}
+        data-ad-format={variant === "sidebar" ? "vertical" : "auto"}
+        data-full-width-responsive="true"
+      />
+      <script is:inline set:html="(adsbygoogle = window.adsbygoogle || []).push({});" />
+    </aside>
+  )
+}
