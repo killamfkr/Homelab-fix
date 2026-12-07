@@ -1,3 +1,2 @@
-# Google AdSense — uncomment and replace pub-XXXXXXXXXXXXXXXX with your publisher ID
-# (use the numeric part only, without the "ca-pub-" prefix) after AdSense approves this site.
-# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# Google AdSense publisher authorization (dipolar.cc)
+google.com, pub-3087447712121330, DIRECT, f08c47fec0942fa0
