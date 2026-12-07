@@ -1,0 +1,39 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Practical homelab guides and fixes from the HomeLab Publication Team." } = Astro.props;
+const pageTitle = title === "Homelab Fix" ? title : `${title} · Homelab Fix`;
+const year = new Date().getFullYear();
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <div class="page-wrap">
+      <header class="site-header">
+        <div class="site-header__inner">
+          <h1 class="site-title">
+            <a href="/">Homelab Fix</a>
+          </h1>
+          <p class="site-tagline">HomeLab Publication Team — practical self-hosting guides</p>
+        </div>
+      </header>
+      <main class="site-main">
+        <slot />
+      </main>
+      <footer class="site-footer">
+        <p>© {year} HomeLab Publication Team</p>
+      </footer>
+    </div>
+  </body>
+</html>

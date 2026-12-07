@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
 
 export async function getStaticPaths() {
   const posts = await getCollection("posts");
@@ -12,18 +13,21 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 ---
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>{post.data.title}</title>
-    <meta name="description" content={post.data.description} />
-  </head>
-  <body>
-    <article>
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <a class="back-link" href="/">← All guides</a>
+  <article class="article">
+    <header class="article-header">
       <h1>{post.data.title}</h1>
-      <p><em>{post.data.pubDate.toISOString().slice(0, 10)}</em></p>
+      <p class="article-meta">
+        Published {post.data.pubDate.toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        })}
+      </p>
+    </header>
+    <div class="prose">
       <Content />
-    </article>
-    <p><a href="/">← Home</a></p>
-  </body>
-</html>
+    </div>
+  </article>
+</BaseLayout>
