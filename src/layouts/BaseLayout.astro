@@ -21,6 +21,11 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {
       adsenseClient && (
+        <meta name="google-adsense-account" content={adsenseClient} />
+      )
+    }
+    {
+      adsenseClient && (
         <script
           is:inline
           async

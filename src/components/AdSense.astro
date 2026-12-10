@@ -7,10 +7,14 @@ const { variant } = Astro.props;
 const client = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 const slot =
   variant === "article"
-    ? import.meta.env.PUBLIC_ADSENSE_SLOT_ARTICLE
-    : import.meta.env.PUBLIC_ADSENSE_SLOT_SIDEBAR;
+    ? import.meta.env.PUBLIC_ADSENSE_SLOT_ARTICLE ||
+      import.meta.env.PUBLIC_ADSENSE_SLOT
+    : import.meta.env.PUBLIC_ADSENSE_SLOT_SIDEBAR ||
+      import.meta.env.PUBLIC_ADSENSE_SLOT;
 
-const enabled = Boolean(client && slot);
+/** Render when client is set; slot is optional for responsive display units. */
+const enabled = Boolean(client);
+const slotAttr = slot?.trim() ? { "data-ad-slot": slot.trim() } : {};
 ---
 
 {
@@ -25,7 +29,7 @@ const enabled = Boolean(client && slot);
         class="adsbygoogle"
         style="display:block"
         data-ad-client={client}
-        data-ad-slot={slot}
+        {...slotAttr}
         data-ad-format={variant === "sidebar" ? "vertical" : "auto"}
         data-full-width-responsive="true"
       />
