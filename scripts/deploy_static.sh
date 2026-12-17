@@ -21,7 +21,10 @@ docker run --rm -v "$ROOT:/site" -w /site \
   -e PUBLIC_ADSENSE_SLOT_SIDEBAR="${PUBLIC_ADSENSE_SLOT_SIDEBAR:-}" \
   -e HOME=/site/.cache-home \
   node:22-alpine sh -c \
-  'npm ci 2>/dev/null || npm install && npm run build'
+  'rm -rf dist && (npm ci 2>/dev/null || npm install) && npm run build'
+
+echo "Verifying static export (refusing deploy if incomplete) ..."
+bash "$ROOT/scripts/verify_static_dist.sh"
 
 if docker ps -a --format '{{.Names}}' | grep -qx "$CONTAINER"; then
   docker rm -f "$CONTAINER" >/dev/null

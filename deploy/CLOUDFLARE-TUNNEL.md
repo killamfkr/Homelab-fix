@@ -1,5 +1,11 @@
 # Homelab Fix · Tower + Cloudflare tunnel
 
+## Deploy safety (Tower)
+
+Always publish with **`bash scripts/deploy_static.sh`** from the homelab-site workspace (sources `.env.partners` for AdSense/partners). The script **wipes `dist/`, rebuilds in Docker, runs `scripts/verify_static_dist.sh`**, and only then restarts `homelab-fix`. If verification fails, the old container keeps serving the previous build.
+
+Do **not** run bare `npm run build` on the host and restart nginx unless `dist/index.html` exists — a partial `dist/` caused a **403 homepage** on 2026-12-17 until a full deploy.
+
 ## LAN (live after `scripts/deploy_static.sh`)
 
 - **URL:** http://192.168.0.100:8098/
